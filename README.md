@@ -4,9 +4,9 @@ FreshTrack tracks product expiry dates and can suggest food ideas in a text chat
 
 ## Culinary assistant and privacy
 
-The assistant uses OpenRouter's `openrouter/free` router. It answers food-related questions, writes recipes from a user's request, and can consider up to 40 unused products whose expiry date is today or later. It does not search the internet; online search would add a separate charge. OpenRouter may receive the selected product names, quantities and expiry dates, along with up to 8 recent chat messages. Product notes and the browser's complete product list are not sent. Chat history stays in the current browser tab and is cleared on reload.
+The assistant sends up to 40 unused products whose expiry date is today or later (name, quantity and date) and up to 8 recent chat messages to `/api/chat`. Product notes and the complete product list are not sent. The chat is held in memory in the current browser tab and is cleared on reload. The Worker forwards the request to OpenRouter using the `openrouter/free` router; FreshTrack does not make claims about OpenRouter's data retention or use. The assistant does not search the internet.
 
-The app limits each client to 5 requests per 15 minutes and 25 per day, with a 300-request daily global ceiling. The Worker uses a Durable Object to enforce these limits across instances.
+The chat request is bounded and validated by the Worker. Cloudflare rate limits are 5 requests per client per 15 minutes, 25 per client per rolling 24 hours, and 300 requests globally per rolling 24 hours. A Durable Object with SQLite enforces these limits. For details about storage, data flow, limitations and a conditional future plan, see [the architecture document](docs/architecture.md).
 
 ## Run locally
 
