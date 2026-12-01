@@ -1,6 +1,8 @@
 # FreshTrack
 
 FreshTrack tracks product expiry dates and can suggest food ideas in a text chat. Products stay in browser storage on the device where they were entered.
+## Uruchomiona aplikacja
+https://freshtrack-recipes.okupacja-okupacja.workers.dev/
 
 ## Culinary assistant and privacy
 
